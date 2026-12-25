@@ -10,6 +10,7 @@
 		products,
 		site,
 		steps,
+		testimonials,
 		type ProductId
 	} from '#lib/content.ts';
 
@@ -140,6 +141,23 @@
 						class="aspect-4/3 w-full bg-neutral-800 rounded-md object-cover"
 					/>
 					<figcaption class="mt-2.5 font-semibold">{caption}</figcaption>
+				</figure>
+			</li>
+		{/each}
+	</ul>
+</section>
+
+<section class="wrap pt-16 lg:pt-24">
+	<h2 class="text-4xl sm:text-5xl">What our customers say</h2>
+	<ul class="mt-10 gap-x-12 sm:columns-2 lg:columns-3">
+		{#each testimonials as { quote, name, company } (company)}
+			<li class="mb-10 break-inside-avoid border-t-2 border-black pt-5">
+				<figure>
+					<blockquote class="text-lg text-pretty">“{quote}”</blockquote>
+					<figcaption class="mt-4">
+						<span class="font-bold">{company}</span>
+						<span class="block text-neutral-700">{name}</span>
+					</figcaption>
 				</figure>
 			</li>
 		{/each}

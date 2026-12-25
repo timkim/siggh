@@ -154,8 +154,54 @@ export const places: { role: string; names: string[]; detail?: string }[] = [
 	{ role: 'Where we manufacture', names: ['China', 'Malaysia', 'Vietnam'] },
 	{
 		role: 'Where our U.S. team is',
-		names: ['Minneapolis'],
+		names: ['San Francisco'],
 		detail: 'Product development, sales and customer service'
+	}
+];
+
+// Copied word for word from the previous siggh.us.
+export const testimonials = [
+	{
+		quote:
+			'Partnering with SIG transformed our business. Their streamlined manufacturing processes and global production capabilities allowed us to scale quickly while I truly enjoyed working alongside with you all through these past years. It has been a pleasure. I am happy to have come to know you not just as business partners, but also as friends.',
+		name: 'Dan',
+		company: 'Funko'
+	},
+	{
+		quote:
+			'We are quite impressed with the quality of work and the diligence the team has applied to building samples.',
+		name: 'Stacia P.',
+		company: 'Hoopla Consulting'
+	},
+	{
+		quote:
+			'We have had the pleasure of working with Shanghai Industries Group for the past 25 years, and their commitment to quality and customer satisfaction has been outstanding. Their team consistently goes above and beyond to deliver products that meet our high standards, and their attention to detail is unmatched. Not only do they offer top-notch products, but their production timelines are reliable, and they are always willing to accommodate our specific needs, whether it’s a custom order or last-minute adjustments.',
+		name: 'James Marks',
+		company: 'Bird-X, Inc.'
+	},
+	{
+		quote:
+			'Thank you, I appreciate the team so much. You all put in so much work and time into my projects, and it really means a lot to me … I wasn’t expecting such a rush after the holidays.',
+		name: 'Cassandra WK.',
+		company: 'Ravensburger North America, Inc.'
+	},
+	{
+		quote:
+			'Our partnership with SIG has been transformative for our purchasing processes. Their expertise in 6S lean systems and continuous improvement elevated our processes to a new level of efficiency.',
+		name: 'Mike D.',
+		company: 'Ashley Furniture'
+	},
+	{
+		quote:
+			'Thanks to you and the entire team at SIG as you all have been extremely helpful throughout the process, from product development through to shipping. We look forward to working with you on future projects.',
+		name: 'Tom M.',
+		company: 'Re-marks, Inc.'
+	},
+	{
+		quote:
+			'Thank you for your professionalism. We feel confident that we have product that we are proud to share with our customers.',
+		name: 'Derek T.',
+		company: 'ComforTek Seating'
 	}
 ];
 
