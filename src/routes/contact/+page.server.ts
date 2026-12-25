@@ -14,7 +14,7 @@ export const actions: Actions = {
 		try {
 			await env.EMAIL.send({
 				from: { email: env.INQUIRY_FROM, name: 'SIG website' },
-				to: env.INQUIRY_TO,
+				to: env.INQUIRY_TO_OVERRIDE || env.INQUIRY_TO,
 				replyTo: values.email,
 				...formatInquiry(values)
 			});

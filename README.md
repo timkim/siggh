@@ -31,7 +31,9 @@ send for real, in Cloudflare (Compute > Email Service):
 
 Don't turn on Email Routing for `siggh.us`. It needs to replace the MX records that deliver to Outlook.
 
-To change the inbox, edit both `INQUIRY_TO` and `destination_address` in `wrangler.jsonc`.
+To change the inbox, edit `INQUIRY_TO` in `wrangler.jsonc`. To send inquiries somewhere else for a
+while, such as during testing, add a secret named `INQUIRY_TO_OVERRIDE` to the Worker. Delete the
+secret to go back to `INQUIRY_TO`. Either address has to be a verified destination address.
 
 ## Deploy
 

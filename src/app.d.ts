@@ -8,6 +8,12 @@ declare global {
 		// interface PageState {}
 		// interface Platform {}
 	}
+	namespace Cloudflare {
+		interface Env {
+			/** Optional secret set on the Worker. See "Turning on email" in README.md. */
+			INQUIRY_TO_OVERRIDE?: string;
+		}
+	}
 }
 
 export {};

@@ -9,8 +9,8 @@
 	},
 	"observability": { "enabled": true },
 	"vars": {
-		// Where website inquiries are delivered. Must match destination_address below
-		// and be a verified destination address in Cloudflare.
+		// Where website inquiries are delivered. Must be a verified destination address in
+		// Cloudflare. An INQUIRY_TO_OVERRIDE secret on the Worker takes its place while set.
 		"INQUIRY_TO": "hello@siggh.us",
 		// Sent from a subdomain on purpose: see "Turning on email" in README.md.
 		"INQUIRY_FROM": "website@forms.siggh.us"
@@ -18,7 +18,6 @@
 	"send_email": [
 		{
 			"name": "EMAIL",
-			"destination_address": "hello@siggh.us",
 			"allowed_sender_addresses": ["website@forms.siggh.us"]
 		}
 	]
