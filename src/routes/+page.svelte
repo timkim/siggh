@@ -58,7 +58,7 @@
 		alt="Large offset printing press on the green floor of a print factory"
 		width="2400"
 		height="1200"
-		class="h-auto max-h-[42rem] w-full object-cover"
+		class="h-auto max-h-[42rem] w-full bg-neutral-200 object-cover"
 	/>
 </picture>
 
@@ -66,15 +66,14 @@
 	<h2 class="text-4xl sm:text-5xl">What we make</h2>
 	<ul class="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-12">
 		{#each productPhotos as { file, alt, caption, width, height, class: span } (file)}
-			<li class="{span} sm:max-lg:last:col-span-2">
+			<li class="{span} sm:max-lg:first:col-span-2">
 				<figure>
 					<img
 						src="/photos/{file}"
 						{alt}
 						{width}
 						{height}
-						loading="lazy"
-						class="h-64 w-full rounded-md object-cover sm:h-72 lg:h-80"
+						class="h-64 w-full bg-neutral-200 rounded-md object-cover sm:h-72 lg:h-80"
 					/>
 					<figcaption class="mt-2.5 font-semibold">{caption}</figcaption>
 				</figure>
@@ -133,8 +132,7 @@
 						{alt}
 						{width}
 						{height}
-						loading="lazy"
-						class="aspect-4/3 w-full rounded-md object-cover"
+						class="aspect-4/3 w-full bg-neutral-800 rounded-md object-cover"
 					/>
 					<figcaption class="mt-2.5 font-semibold">{caption}</figcaption>
 				</figure>
@@ -145,21 +143,22 @@
 
 <section class="wrap py-16 lg:py-24">
 	<h2 class="text-4xl sm:text-5xl">Certifications and programs</h2>
-	{#each logoGroups as { title, logos } (title)}
-		<h3 class="mt-10 text-xl font-bold">{title}</h3>
-		<ul class="mt-5 grid grid-cols-3 items-center gap-x-8 gap-y-8 sm:grid-cols-5 lg:grid-cols-9">
-			{#each logos as { file, name } (file)}
-				<li>
-					<img
-						src="/logos/{file}"
-						alt={name}
-						loading="lazy"
-						class="mx-auto h-16 w-full object-contain"
-					/>
-				</li>
-			{/each}
-		</ul>
-	{/each}
+	<div class="mt-10 grid gap-x-8 gap-y-10 lg:grid-cols-5">
+		{#each logoGroups as { title, span, columns, logos } (title)}
+			<div class={span}>
+				<h3 class="text-xl font-bold">{title}</h3>
+				<ul
+					class="mt-4 grid gap-px overflow-hidden rounded-md border border-neutral-300 bg-neutral-300 {columns}"
+				>
+					{#each logos as { file, name, width, height } (file)}
+						<li class="flex h-28 items-center justify-center bg-white px-3 sm:h-32">
+							<img src="/logos/{file}" alt={name} {width} {height} class="h-auto max-w-full" />
+						</li>
+					{/each}
+				</ul>
+			</div>
+		{/each}
+	</div>
 </section>
 
 <InquiryForm bind:this={form} bind:product />

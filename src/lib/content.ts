@@ -66,20 +66,20 @@ type Photo = { file: string; alt: string; caption: string; width: number; height
 
 export const productPhotos: (Photo & { class: string })[] = [
 	{
-		file: 'games-showroom.webp',
-		alt: 'Shelves of board games and toys under an SIG sign',
-		caption: 'Games in an SIG showroom',
-		width: 836,
-		height: 644,
-		class: 'lg:col-span-4'
-	},
-	{
 		file: 'sofa.webp',
 		alt: 'Brown fabric sectional sofa with a wood coffee table in a bright living room',
 		caption: 'Upholstered sectional',
 		width: 1600,
 		height: 849,
 		class: 'lg:col-span-8'
+	},
+	{
+		file: 'games-showroom.webp',
+		alt: 'Shelves of board games and toys under an SIG sign',
+		caption: 'Games in an SIG showroom',
+		width: 836,
+		height: 644,
+		class: 'lg:col-span-4'
 	},
 	{
 		file: 'outdoor-dining.webp',
@@ -157,30 +157,35 @@ export const places = [
 	{ name: 'USA', role: 'Product development, sales and customer service in Minneapolis' }
 ];
 
+// Logo files are trimmed to their artwork. Sizes here balance how large each one looks.
 export const logoGroups = [
 	{
 		title: 'Standards and audits',
+		span: 'lg:col-span-3',
+		columns: 'grid-cols-3',
 		logos: [
-			{ file: 'amfori.svg', name: 'amfori' },
-			{ file: 'fsc.svg', name: 'FSC' },
-			{ file: 'gsv.svg', name: 'GSV' },
-			{ file: 'higg.svg', name: 'Higg' },
-			{ file: 'icti.svg', name: 'ICTI' },
-			{ file: 'inspectorio.svg', name: 'Inspectorio' },
-			{ file: 'iso.svg', name: 'ISO' },
-			{ file: 'scan.jpg', name: 'SCAN' },
-			{ file: 'smeta.svg', name: 'SMETA' }
+			{ file: 'amfori.svg', name: 'amfori', width: 121, height: 36 },
+			{ file: 'fsc.svg', name: 'FSC', width: 55, height: 66 },
+			{ file: 'gsv.svg', name: 'GSV', width: 66, height: 66 },
+			{ file: 'higg.svg', name: 'Higg', width: 95, height: 46 },
+			{ file: 'icti.svg', name: 'ICTI', width: 114, height: 39 },
+			{ file: 'inspectorio.svg', name: 'Inspectorio', width: 124, height: 20 },
+			{ file: 'iso.svg', name: 'ISO', width: 96, height: 46 },
+			{ file: 'scan.jpg', name: 'SCAN', width: 66, height: 66 },
+			{ file: 'smeta.svg', name: 'SMETA', width: 118, height: 37 }
 		]
 	},
 	{
 		title: 'Retail and brand programs',
+		span: 'lg:col-span-2',
+		columns: 'grid-cols-3 lg:grid-cols-2',
 		logos: [
-			{ file: 'costco.svg', name: 'Costco' },
-			{ file: 'disney.svg', name: 'Disney' },
-			{ file: 'hasbro.svg', name: 'Hasbro' },
-			{ file: 'target.svg', name: 'Target' },
-			{ file: 'universal.svg', name: 'Universal' },
-			{ file: 'walmart.svg', name: 'Walmart' }
+			{ file: 'costco.svg', name: 'Costco', width: 124, height: 34 },
+			{ file: 'disney.svg', name: 'Disney', width: 94, height: 47 },
+			{ file: 'hasbro.svg', name: 'Hasbro', width: 62, height: 66 },
+			{ file: 'target.svg', name: 'Target', width: 52, height: 66 },
+			{ file: 'universal.svg', name: 'Universal', width: 92, height: 48 },
+			{ file: 'walmart.svg', name: 'Walmart', width: 124, height: 30 }
 		]
 	}
 ];
