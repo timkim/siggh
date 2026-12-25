@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@theme {
+	--font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+	--color-sig: #d74734;
+	--color-sig-deep: #b23322;
+	--color-ink: #000;
+	--color-sun: #ffc93c;
+	--color-pool: #1f5fc4;
+	--color-chip: #c4bdb0; /* bare chipboard, seen on the cut edge */
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 4.5rem;
+	}
+	body {
+		@apply bg-white font-sans text-ink antialiased;
+	}
+	h1,
+	h2 {
+		font-stretch: 118%;
+		@apply font-extrabold text-balance;
+		letter-spacing: -0.02em;
+		line-height: 1.02;
+	}
+	:focus-visible {
+		outline: 3px solid var(--color-pool);
+		outline-offset: 3px;
+	}
+	.on-color :focus-visible {
+		outline-color: var(--color-ink);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		*,
+		::before,
+		::after {
+			transition: none !important;
+			animation: none !important;
+		}
+	}
+}
+
+@utility wrap {
+	@apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+@utility btn {
+	@apply inline-flex min-h-12 items-center justify-center rounded-md bg-ink px-6 text-base font-bold text-white transition-colors hover:bg-neutral-800;
+}
+
+@layer components {
+	.form-label {
+		@apply mb-2 block font-bold;
+	}
+	.form-input {
+		@apply block min-h-12 w-full rounded-sm border-2 border-neutral-500 bg-white px-3 py-2.5 text-base;
+	}
+	.form-input[aria-invalid] {
+		@apply border-sig-deep;
+	}
+	.form-error {
+		@apply mt-2 text-sm font-semibold text-sig-deep;
+	}
+	.form-choice {
+		@apply flex cursor-pointer items-center gap-2.5 rounded-sm border-2 border-neutral-300 p-2 text-sm leading-tight font-semibold sm:flex-col sm:justify-start sm:py-3 sm:text-center;
+	}
+	.form-choice:hover {
+		@apply border-neutral-500;
+	}
+	.form-choice:has(:checked) {
+		@apply border-black bg-neutral-200;
+	}
+	.form-choice:has(:focus-visible) {
+		outline: 3px solid var(--color-pool);
+		outline-offset: 2px;
+	}
+}
