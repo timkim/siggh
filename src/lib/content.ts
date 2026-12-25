@@ -62,6 +62,75 @@ export const products: { id: ProductId; name: string; detail: string }[] = [
 	}
 ];
 
+type Photo = { file: string; alt: string; caption: string; width: number; height: number };
+
+export const productPhotos: (Photo & { class: string })[] = [
+	{
+		file: 'games-showroom.webp',
+		alt: 'Shelves of board games and toys under an SIG sign',
+		caption: 'Games in an SIG showroom',
+		width: 836,
+		height: 644,
+		class: 'lg:col-span-4'
+	},
+	{
+		file: 'sofa.webp',
+		alt: 'Brown fabric sectional sofa with a wood coffee table in a bright living room',
+		caption: 'Upholstered sectional',
+		width: 1600,
+		height: 849,
+		class: 'lg:col-span-8'
+	},
+	{
+		file: 'outdoor-dining.webp',
+		alt: 'Round black metal dining table and six chairs on a stone patio',
+		caption: 'Outdoor dining set',
+		width: 1100,
+		height: 785,
+		class: 'lg:col-span-5'
+	},
+	{
+		file: 'furniture-mechanism.webp',
+		alt: 'Black steel furniture mechanism laid out on a wood board',
+		caption: 'Steel furniture mechanism',
+		width: 750,
+		height: 465,
+		class: 'lg:col-span-4'
+	},
+	{
+		file: 'home-decor.webp',
+		alt: 'Round sunburst mirrors above bronze chests in a hallway',
+		caption: 'Mirrors and accent chests',
+		width: 538,
+		height: 538,
+		class: 'lg:col-span-3'
+	}
+];
+
+export const factoryPhotos: Photo[] = [
+	{
+		file: 'metal-stamping.webp',
+		alt: 'Coil-fed metal presses on a factory floor',
+		caption: 'Metal stamping',
+		width: 750,
+		height: 562
+	},
+	{
+		file: 'metalworking.webp',
+		alt: 'Workers at rows of metalworking machines',
+		caption: 'Metalworking',
+		width: 750,
+		height: 562
+	},
+	{
+		file: 'plastics-molding.webp',
+		alt: 'Row of plastics molding machines with bins of finished parts',
+		caption: 'Plastics molding',
+		width: 1000,
+		height: 563
+	}
+];
+
 export const steps = [
 	{
 		title: 'Tell us the idea',

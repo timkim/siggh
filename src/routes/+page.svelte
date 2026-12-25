@@ -2,7 +2,16 @@
 	import InquiryForm from '#lib/components/InquiryForm.svelte';
 	import Meta from '#lib/components/Meta.svelte';
 	import Punchboard from '#lib/components/Punchboard.svelte';
-	import { logoGroups, places, products, site, steps, type ProductId } from '#lib/content.ts';
+	import {
+		factoryPhotos,
+		logoGroups,
+		places,
+		productPhotos,
+		products,
+		site,
+		steps,
+		type ProductId
+	} from '#lib/content.ts';
 
 	let product = $state('');
 	let form = $state<InquiryForm>();
@@ -37,9 +46,42 @@
 	</div>
 </section>
 
+<picture>
+	<source
+		media="(max-width: 640px)"
+		srcset="/photos/printing-press-small.webp"
+		width="1000"
+		height="735"
+	/>
+	<img
+		src="/photos/printing-press.webp"
+		alt="Large offset printing press on the green floor of a print factory"
+		width="2400"
+		height="1200"
+		class="h-auto max-h-[42rem] w-full object-cover"
+	/>
+</picture>
+
 <section id="make" class="wrap py-16 lg:py-24">
 	<h2 class="text-4xl sm:text-5xl">What we make</h2>
-	<dl class="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+	<ul class="mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-12">
+		{#each productPhotos as { file, alt, caption, width, height, class: span } (file)}
+			<li class="{span} sm:max-lg:last:col-span-2">
+				<figure>
+					<img
+						src="/photos/{file}"
+						{alt}
+						{width}
+						{height}
+						loading="lazy"
+						class="h-64 w-full rounded-md object-cover sm:h-72 lg:h-80"
+					/>
+					<figcaption class="mt-2.5 font-semibold">{caption}</figcaption>
+				</figure>
+			</li>
+		{/each}
+	</ul>
+	<dl class="mt-14 grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
 		{#each products as { id, name, detail } (id)}
 			<div>
 				<dt class="text-xl font-bold">{name}</dt>
@@ -82,6 +124,23 @@
 			{/each}
 		</ul>
 	</div>
+	<ul class="wrap grid gap-x-5 gap-y-8 pb-16 sm:grid-cols-3 lg:pb-24">
+		{#each factoryPhotos as { file, alt, caption, width, height } (file)}
+			<li>
+				<figure>
+					<img
+						src="/photos/{file}"
+						{alt}
+						{width}
+						{height}
+						loading="lazy"
+						class="aspect-4/3 w-full rounded-md object-cover"
+					/>
+					<figcaption class="mt-2.5 font-semibold">{caption}</figcaption>
+				</figure>
+			</li>
+		{/each}
+	</ul>
 </section>
 
 <section class="wrap py-16 lg:py-24">
