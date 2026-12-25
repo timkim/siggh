@@ -150,11 +150,13 @@ export const steps = [
 	}
 ];
 
-export const places = [
-	{ name: 'China', role: 'Manufacturing' },
-	{ name: 'Malaysia', role: 'Manufacturing' },
-	{ name: 'Vietnam', role: 'Manufacturing' },
-	{ name: 'USA', role: 'Product development, sales and customer service in Minneapolis' }
+export const places: { role: string; names: string[]; detail?: string }[] = [
+	{ role: 'Where we manufacture', names: ['China', 'Malaysia', 'Vietnam'] },
+	{
+		role: 'Where our U.S. team is',
+		names: ['Minneapolis'],
+		detail: 'Product development, sales and customer service'
+	}
 ];
 
 // Logo files are trimmed to their artwork. Sizes here balance how large each one looks.

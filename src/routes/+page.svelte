@@ -114,14 +114,19 @@
 				SIG USA is the U.S. team of Shanghai Industries Group, a global manufacturing partner.
 			</p>
 		</div>
-		<ul class="grid content-start gap-5">
-			{#each places as { name, role } (name)}
-				<li class="grid items-baseline gap-x-8 sm:grid-cols-[1fr_1fr]">
-					<span class="text-4xl font-extrabold sm:text-5xl" style="font-stretch: 118%">{name}</span>
-					<span class="text-lg text-white/80">{role}</span>
-				</li>
+		<dl class="grid content-start gap-x-12 gap-y-10 sm:grid-cols-2">
+			{#each places as { role, names, detail } (role)}
+				<div>
+					<dt class="text-lg text-white/80">{role}</dt>
+					{#each names as name (name)}
+						<dd class="mt-3 text-4xl font-extrabold" style="font-stretch: 118%">{name}</dd>
+					{/each}
+					{#if detail}
+						<dd class="mt-3 text-lg text-white/80">{detail}</dd>
+					{/if}
+				</div>
 			{/each}
-		</ul>
+		</dl>
 	</div>
 	<ul class="wrap grid gap-x-5 gap-y-8 pb-16 sm:grid-cols-3 lg:pb-24">
 		{#each factoryPhotos as { file, alt, caption, width, height } (file)}
