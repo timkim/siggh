@@ -11,7 +11,7 @@
 
 <Meta
 	title="Contact {site.name}"
-	description="Tell SIG USA what you want made. Our U.S. team replies within 1 to 2 business days."
+	description="Tell SIG Global what you want made. Our U.S. team replies within 1 to 2 business days."
 	path="/contact"
 />
 

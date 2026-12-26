@@ -10,6 +10,7 @@
 		products,
 		site,
 		steps,
+		strengths,
 		testimonials,
 		type ProductId
 	} from '#lib/content.ts';
@@ -37,10 +38,7 @@
 			<span class="block">We’ll build it.</span>
 		</h1>
 		<div class="mt-6 mb-10 grid gap-x-12 gap-y-4 text-xl font-bold text-white lg:grid-cols-2">
-			<p class="max-w-xl">
-				We’ve made games, toys, furniture and packaging for North American brands for more than 25
-				years.
-			</p>
+			<p class="text-2xl text-balance">{site.tagline}</p>
 			<p class="lg:self-end lg:text-right">Pick a piece to start your project.</p>
 		</div>
 		<Punchboard picked={product} onpick={pick} />
@@ -105,14 +103,26 @@
 			</li>
 		{/each}
 	</ol>
+	<h3 class="mt-16 text-2xl font-extrabold sm:text-3xl" style="font-stretch: 118%">
+		What we bring to every project
+	</h3>
+	<dl class="mt-6 grid gap-x-8 lg:grid-cols-5">
+		{#each strengths as { name, detail } (name)}
+			<div class="grid gap-x-8 gap-y-1.5 border-t-2 border-black py-5 sm:max-lg:grid-cols-2 lg:content-start">
+				<dt class="text-xl leading-tight font-bold">{name}</dt>
+				<dd class="text-neutral-700">{detail}</dd>
+			</div>
+		{/each}
+	</dl>
 </section>
 
 <section id="where" class="bg-black text-white">
 	<div class="wrap grid gap-10 py-16 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-24">
 		<div>
-			<h2 class="text-4xl sm:text-5xl">Built in Asia, run with you from the U.S.</h2>
+			<h2 class="text-4xl sm:text-5xl">An extension of your own team in Asia</h2>
 			<p class="mt-5 max-w-md text-lg text-white/80">
-				SIG USA is the U.S. team of Shanghai Industries Group, a global manufacturing partner.
+				Our people in Asia and the U.S. work as part of your team, not just as a supplier. SIG Global
+				is part of Shanghai Industries Group.
 			</p>
 		</div>
 		<dl class="grid content-start gap-x-12 gap-y-10 sm:grid-cols-2">

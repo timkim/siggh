@@ -1,12 +1,13 @@
 // All of the site's editable copy lives here.
 
 export const site = {
-	name: 'SIG USA',
+	name: 'SIG Global',
+	tagline: 'Your on-demand global manufacturing partner since 1997.',
 	legalName: 'SIG GH, LLC',
 	url: 'https://siggh.us',
 	email: 'hello@siggh.us',
 	description:
-		'SIG USA is the U.S. team of Shanghai Industries Group. We manufacture board games, toys, wood and metal products, furniture, home goods and packaging for North American brands.'
+		'Your on-demand global manufacturing partner since 1997. SIG Global makes board games, toys, wood and metal products, furniture, home goods and packaging in China, Vietnam and Malaysia.'
 };
 
 export type ProductId =
@@ -146,12 +147,35 @@ export const steps = [
 	},
 	{
 		title: 'We build and ship',
-		detail: 'Your order runs in our network in China, Malaysia or Vietnam.'
+		detail: 'Your order runs in our network in China, Vietnam or Malaysia.'
+	}
+];
+
+export const strengths = [
+	{
+		name: 'Engineering support',
+		detail: 'We help turn your idea into a product that’s ready to make.'
+	},
+	{
+		name: 'Sourcing',
+		detail: 'We find the materials and parts your product needs.'
+	},
+	{
+		name: 'Quality assurance',
+		detail: 'We hold production to the sample you approved.'
+	},
+	{
+		name: 'Competitive pricing',
+		detail: 'We work with you on materials and quantities to reach your target price.'
+	},
+	{
+		name: 'On-time delivery',
+		detail: 'We plan production around the date you need it.'
 	}
 ];
 
 export const places: { role: string; names: string[]; detail?: string }[] = [
-	{ role: 'Where we manufacture', names: ['China', 'Malaysia', 'Vietnam'] },
+	{ role: 'Where we manufacture', names: ['China', 'Vietnam', 'Malaysia'] },
 	{
 		role: 'Where our U.S. team is',
 		names: ['San Francisco'],

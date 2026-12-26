@@ -1,6 +1,6 @@
 # siggh.us
 
-The SIG USA website: SvelteKit and Tailwind CSS, set up to run on Cloudflare Workers.
+The SIG Global website: SvelteKit and Tailwind CSS, set up to run on Cloudflare Workers.
 
 ## Work on it
 

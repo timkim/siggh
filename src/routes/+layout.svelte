@@ -43,7 +43,7 @@
 	<div class="wrap flex flex-col gap-8 py-12 sm:flex-row sm:items-end sm:justify-between">
 		<div>
 			<p class="text-xl font-extrabold">{site.name}</p>
-			<p class="mt-1 text-white/75">The U.S. team of Shanghai Industries Group</p>
+			<p class="mt-1 text-white/75">Part of Shanghai Industries Group</p>
 			<a href="mailto:{site.email}" class="mt-4 inline-block py-2 font-semibold underline underline-offset-4"
 				>{site.email}</a
 			>
